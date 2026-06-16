@@ -1,4 +1,15 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const RAW_API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || '/api';
+const USE_PROXY = import.meta.env.DEV;
+
+const buildApiUrl = (path: string) => {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+
+  if (USE_PROXY) {
+    return `/api${normalizedPath}`;
+  }
+
+  return `${RAW_API_BASE_URL}${normalizedPath}`;
+};
 
 export interface Category {
   id?: number;
@@ -19,8 +30,17 @@ export interface ApiResponse<T> {
 class CategoryService {
   async getAll(): Promise<Category[]> {
     try {
-      const response = await fetch(`${API_BASE_URL}/categories`);
+      const response = await fetch(buildApiUrl('/categories'), {
+        headers: {
+          Accept: 'application/json',
+        },
+      });
       const data: ApiResponse<Category[]> = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to fetch categories');
+      }
+
       return data.data || [];
     } catch (error) {
       console.error('Error fetching categories:', error);
@@ -30,7 +50,11 @@ class CategoryService {
 
   async getById(id: number): Promise<Category> {
     try {
-      const response = await fetch(`${API_BASE_URL}/categories/${id}`);
+      const response = await fetch(buildApiUrl(`/categories/${id}`), {
+        headers: {
+          Accept: 'application/json',
+        },
+      });
       const data: ApiResponse<Category> = await response.json();
       if (!response.ok) {
         throw new Error(data.message || 'Failed to fetch category');
@@ -44,7 +68,7 @@ class CategoryService {
 
   async create(category: Category): Promise<Category> {
     try {
-      const response = await fetch(`${API_BASE_URL}/categories`, {
+      const response = await fetch(buildApiUrl('/categories'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -68,7 +92,7 @@ class CategoryService {
 
   async update(id: number, category: Category): Promise<Category> {
     try {
-      const response = await fetch(`${API_BASE_URL}/categories/${id}`, {
+      const response = await fetch(buildApiUrl(`/categories/${id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -92,7 +116,7 @@ class CategoryService {
 
   async delete(id: number): Promise<void> {
     try {
-      const response = await fetch(`${API_BASE_URL}/categories/${id}`, {
+      const response = await fetch(buildApiUrl(`/categories/${id}`), {
         method: 'DELETE',
         headers: {
           'Accept': 'application/json',
