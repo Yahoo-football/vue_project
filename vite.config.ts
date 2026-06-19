@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
   const proxyTarget = apiBaseUrl?.replace(/\/api$/, '')
 
   return {
+    cacheDir: '.vite-cache',
     plugins: [
       vue(),
       vueDevTools(),

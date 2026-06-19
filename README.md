@@ -29,6 +29,20 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 npm install
 ```
 
+## API Configuration
+
+Set the API base URL before building or deploying:
+
+```sh
+VITE_API_BASE_URL=http://two.chamroeun.co/api
+```
+
+If you deploy the frontend behind the same domain as the Laravel API, set this to `/api`
+and let the web server or reverse proxy route API requests to the backend.
+
+If you deploy the frontend on a separate host, keep this value pointed at the live API
+and make sure the backend allows CORS from the frontend domain.
+
 ### Compile and Hot-Reload for Development
 
 ```sh
