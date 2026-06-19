@@ -1,4 +1,4 @@
-const RAW_API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.trim() || '/api'
+const RAW_API_BASE_URL = import.meta.env.local.VITE_API_BASE_URL?.trim() || '/api'
 const USE_PROXY = import.meta.env.DEV
 
 const API_BASE_URL = RAW_API_BASE_URL.replace(/\/$/, '')
